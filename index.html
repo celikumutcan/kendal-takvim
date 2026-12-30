@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kendal Elektrik – 2027 Yıllık Program</title>
+<style>
+:root{
+  --kirmizi:#ed1c24; --koyu:#1a1a1a; --gri:#6b7280; --cizgi:#d9dde3;
+  --c1:#3b82f6; --c2:#f59e0b; --c3:#10b981; --c4:#8b5cf6;
+  --z:1;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#eef0f3;color:var(--koyu)}
+
+/* ---- Üst araç çubuğu (yalnız ekranda) ---- */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--kirmizi);box-shadow:0 2px 8px rgba(0,0,0,.08);padding:10px 16px}
+.bar-ust{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar img{height:34px}
+.bar h1{font-size:18px;margin:0;font-weight:700}
+.bar .alt{font-size:12.5px;color:var(--gri)}
+.bar-alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.renk{display:flex;align-items:center;gap:7px;border:2px solid transparent;background:#f3f4f6;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+.renk i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.renk.aktif{border-color:var(--koyu);background:#fff;font-weight:700}
+.araclar{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--cizgi);background:#fff;border-radius:8px;padding:7px 12px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f3f4f6}
+.btn.ana{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff;font-weight:700}
+.btn.ana:hover{background:#c8141b}
+.nav{display:flex;gap:6px}
+.nav a{font-size:13px;text-decoration:none;color:var(--koyu);padding:4px 10px;border-radius:6px;border:1px solid var(--cizgi);background:#fff}
+
+/* ---- Sayfa (A4 yatay) ---- */
+.sayfalar{padding:18px 0 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.page{width:297mm;height:210mm;background:#fff;padding:9mm 10mm 7mm;box-shadow:0 3px 16px rgba(0,0,0,.15);zoom:var(--z);display:flex;flex-direction:column;position:relative}
+.p-baslik{display:flex;align-items:center;gap:8mm;border-bottom:1.2mm solid var(--kirmizi);padding-bottom:3mm;margin-bottom:4mm}
+.p-baslik img{height:12mm}
+.p-baslik .t{flex:1}
+.p-baslik h2{margin:0;font-size:6.2mm;letter-spacing:.2mm}
+.p-baslik .s{font-size:3.3mm;color:var(--gri)}
+.q-rozet{background:var(--koyu);color:#fff;font-weight:700;font-size:7mm;border-radius:2.5mm;padding:1.2mm 5mm}
+.aylar{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;flex:0 0 auto}
+.ay h3{margin:0 0 2mm;font-size:5.4mm;color:var(--kirmizi);text-transform:uppercase;letter-spacing:.3mm}
+.izgara{display:grid;grid-template-columns:repeat(7,1fr);border-top:.25mm solid var(--cizgi);border-left:.25mm solid var(--cizgi)}
+.gn{font-size:3.2mm;font-weight:700;text-align:center;background:#f3f4f6;padding:1mm 0;border-right:.25mm solid var(--cizgi);border-bottom:.25mm solid var(--cizgi);color:var(--gri)}
+.gn.hs{color:#9ca3af}
+.g{height:16.5mm;border-right:.25mm solid var(--cizgi);border-bottom:.25mm solid var(--cizgi);position:relative;font-size:4.8mm;padding:1.2mm 1.6mm;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:none;line-height:1}
+.g.bos{background:#fafafa;cursor:default}
+.g.hs{background:#f7f7f8}
+.g.tr{color:#c8141b;font-weight:700}
+.g.tr::after{content:"";position:absolute;left:1.6mm;bottom:1.4mm;width:2.2mm;height:2.2mm;border-radius:50%;background:#c8141b}
+.g.cn::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 4.6mm 4.6mm 0;border-color:transparent #d4a017 transparent transparent}
+.g.yarim .y{position:absolute;right:1mm;bottom:.6mm;font-size:2.4mm;font-weight:700;color:#c8141b}
+.g.c1{background:var(--c1)!important;color:#fff}
+.g.c2{background:var(--c2)!important;color:#fff}
+.g.c3{background:var(--c3)!important;color:#fff}
+.g.c4{background:var(--c4)!important;color:#fff}
+.g.c1.tr,.g.c2.tr,.g.c3.tr,.g.c4.tr{color:#fff}
+.g.c1.tr::after,.g.c2.tr::after,.g.c3.tr::after,.g.c4.tr::after{background:#fff}
+.alt-blok{margin-top:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:6mm;padding-top:3mm}
+.lejant{display:flex;flex-wrap:wrap;gap:2mm 5mm;font-size:3.3mm;align-content:flex-start;margin-bottom:3mm}
+.lejant span{display:flex;align-items:center;gap:1.6mm}
+.lejant i{display:inline-block;width:4mm;height:4mm;border-radius:1mm}
+.lejant .tr-i{background:#fff;border:.3mm solid #c8141b;position:relative}
+.lejant .tr-i::after{content:"";position:absolute;left:1mm;top:1mm;width:1.4mm;height:1.4mm;border-radius:50%;background:#c8141b}
+.lejant .cn-i{background:linear-gradient(225deg,#d4a017 50%,#fff 50%);border:.3mm solid #d4a017}
+.ist{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.ist div{border-left:1.6mm solid;padding:1mm 2.2mm;font-size:3mm;background:#f6f7f9;border-radius:0 1mm 1mm 0;line-height:1.25}
+.ist b{font-size:5mm;margin-right:1mm}
+.tatil-list{font-size:2.95mm;color:#374151;line-height:1.35}
+.tatil-list b{color:var(--koyu)}
+.not{font-size:2.6mm;color:var(--gri);margin-top:1.5mm}
+
+.ipucu{max-width:297mm;font-size:13px;color:var(--gri);padding:0 6px}
+
+/* ---- Yazdırma: A4 yatay, yalnız sayfalar ---- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff}
+  .bar,.ipucu{display:none!important}
+  .sayfalar{padding:0;gap:0;display:block}
+  .page{zoom:1!important;box-shadow:none;page-break-after:always;break-after:page;margin:0}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-ust">
+    <img src="assets/logo.png" alt="Kendal Elektrik">
+    <div>
+      <h1>2027 Yıllık Program</h1>
+      <div class="alt">Bir renk seçin, sonra günlere tıklayın veya basılı tutup sürükleyin.</div>
+    </div>
+    <div class="nav">
+      <a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a>
+    </div>
+    <div class="araclar">
+      <button class="btn" id="btnKaydet" title="Seçimleri dosyaya kaydeder">Dosyaya kaydet</button>
+      <button class="btn" id="btnAc" title="Daha önce kaydedilen dosyayı açar">Dosyadan aç</button>
+      <button class="btn" id="btnTemizle">Hepsini temizle</button>
+      <button class="btn ana" id="btnPdf">PDF indir (A4 yatay)</button>
+      <input type="file" id="dosya" accept=".json" hidden>
+    </div>
+  </div>
+  <div class="bar-alt" id="palet"></div>
+</div>
+
+<div class="sayfalar" id="sayfalar"></div>
+<div class="sayfalar" style="padding-top:0"><div class="ipucu">PDF için: "PDF indir" düğmesine basın, açılan pencerede <b>Hedef: PDF olarak kaydet</b>, <b>Kağıt: A4</b>, <b>Yönlendirme: Yatay</b> seçin. Seçimleriniz bu tarayıcıda otomatik saklanır.</div></div>
+
+<script>
+const YIL = 2027;
+const AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUNLER = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+const KATEGORILER = [
+  {id:"c1", ad:"Ürün araştırması"},
+  {id:"c2", ad:"Sipariş açma"},
+  {id:"c3", ad:"Yükleme organizasyonu"},
+  {id:"c4", ad:"Siparişlerin gelmesi"}
+];
+const RENK = {c1:"#3b82f6", c2:"#f59e0b", c3:"#10b981", c4:"#8b5cf6"};
+
+/* ---- Tatiller (resmi duyurulara göre teyit edilmelidir) ---- */
+const TATIL = {};   // "YYYY-AA-GG" -> {tr:ad, cn:ad, yarim:true}
+const pad = n => String(n).padStart(2,"0");
+const anahtar = (y,a,g) => `${y}-${pad(a)}-${pad(g)}`;
+function tatilEkle(tip, ay, g1, g2, ad, yarim){
+  for(let g=g1; g<=g2; g++){
+    const k = anahtar(YIL, ay, g);
+    TATIL[k] = TATIL[k] || {};
+    TATIL[k][tip] = ad;
+    if(yarim) TATIL[k].yarim = true;
+  }
+}
+// Türkiye
+tatilEkle("tr",1,1,1,"Yılbaşı");
+tatilEkle("tr",3,8,8,"Ramazan Bayramı arifesi (yarım gün)",true);
+tatilEkle("tr",3,9,11,"Ramazan Bayramı");
+tatilEkle("tr",4,23,23,"Ulusal Egemenlik ve Çocuk Bayramı");
+tatilEkle("tr",5,1,1,"Emek ve Dayanışma Günü");
+tatilEkle("tr",5,15,15,"Kurban Bayramı arifesi (yarım gün)",true);
+tatilEkle("tr",5,16,18,"Kurban Bayramı");
+tatilEkle("tr",5,19,19,"Kurban Bayramı son günü ve Gençlik ve Spor Bayramı");
+tatilEkle("tr",7,15,15,"Demokrasi ve Milli Birlik Günü");
+tatilEkle("tr",8,30,30,"Zafer Bayramı");
+tatilEkle("tr",10,28,28,"Cumhuriyet Bayramı arifesi (yarım gün)",true);
+tatilEkle("tr",10,29,29,"Cumhuriyet Bayramı");
+// Çin
+tatilEkle("cn",1,1,3,"Çin Yeni Yıl tatili");
+tatilEkle("cn",2,5,13,"Çin Yeni Yılı (Bahar Festivali) tatili");
+tatilEkle("cn",4,3,5,"Qingming tatili");
+tatilEkle("cn",5,1,5,"Çin 1 Mayıs tatili");
+tatilEkle("cn",6,9,9,"Ejderha Teknesi Festivali");
+tatilEkle("cn",9,15,15,"Ay (Orta Sonbahar) Festivali");
+tatilEkle("cn",10,1,7,"Çin Ulusal Gün tatili");
+
+/* ---- Durum ---- */
+const DEPO = "kendal_takvim_2027_v1";
+let secim = {};            // "YYYY-AA-GG" -> "c1".."c4"
+try { secim = JSON.parse(localStorage.getItem(DEPO) || "{}"); } catch(e){ secim = {}; }
+let aktif = "c1";          // seçili boya ("sil" = silgi)
+const kaydet = () => { try{ localStorage.setItem(DEPO, JSON.stringify(secim)); }catch(e){} };
+
+/* ---- Palet ---- */
+const palet = document.getElementById("palet");
+function paletCiz(){
+  palet.innerHTML = "";
+  KATEGORILER.forEach(k=>{
+    const b = document.createElement("button");
+    b.className = "renk" + (aktif===k.id ? " aktif":"");
+    b.innerHTML = `<i style="background:${RENK[k.id]}"></i>${k.ad}`;
+    b.onclick = () => { aktif = k.id; paletCiz(); };
+    palet.appendChild(b);
+  });
+  const s = document.createElement("button");
+  s.className = "renk" + (aktif==="sil" ? " aktif":"");
+  s.innerHTML = `<i style="background:#fff;border:2px solid #9ca3af"></i>Silgi`;
+  s.onclick = () => { aktif = "sil"; paletCiz(); };
+  palet.appendChild(s);
+}
+
+/* ---- Takvim çizimi ---- */
+const sayfalarEl = document.getElementById("sayfalar");
+function aySatir(ay){            // ay: 0-11
+  const ilk = new Date(YIL, ay, 1);
+  const kayma = (ilk.getDay()+6)%7;           // Pazartesi = 0
+  const gunSayisi = new Date(YIL, ay+1, 0).getDate();
+  let h = `<div class="ay"><h3>${AYLAR[ay]}</h3><div class="izgara">`;
+  GUNLER.forEach((g,i)=> h += `<div class="gn${i>=5?" hs":""}">${g}</div>`);
+  for(let i=0;i<kayma;i++) h += `<div class="g bos"></div>`;
+  for(let g=1; g<=gunSayisi; g++){
+    const k = anahtar(YIL, ay+1, g);
+    const hs = ((kayma+g-1)%7)>=5;
+    const t = TATIL[k] || {};
+    let cls = "g" + (hs?" hs":"") + (t.tr?" tr":"") + (t.cn?" cn":"") + (t.yarim?" yarim":"");
+    if(secim[k]) cls += " "+secim[k];
+    const ipucu = [t.tr, t.cn?("Çin: "+t.cn):null].filter(Boolean).join(" | ");
+    h += `<div class="${cls}" data-k="${k}" title="${ipucu}">${g}${t.yarim?'<span class="y">½</span>':""}</div>`;
+  }
+  const toplam = kayma+gunSayisi, kalan = (7-toplam%7)%7;
+  for(let i=0;i<kalan;i++) h += `<div class="g bos"></div>`;
+  return h + `</div></div>`;
+}
+function tatilListesi(q){
+  const ilk = q*3+1, son = q*3+3, satirlar = [];
+  const gruplar = {};
+  Object.keys(TATIL).sort().forEach(k=>{
+    const ay = +k.slice(5,7); if(ay<ilk||ay>son) return;
+    ["tr","cn"].forEach(tip=>{
+      if(!TATIL[k][tip]) return;
+      const id = tip+"|"+TATIL[k][tip];
+      (gruplar[id] = gruplar[id] || {tip, ad:TATIL[k][tip], gunler:[]}).gunler.push(k);
+    });
+  });
+  Object.values(gruplar).forEach(g=>{
+    const a = g.gunler[0], b = g.gunler[g.gunler.length-1];
+    const f = k => `${+k.slice(8)} ${AYLAR[+k.slice(5,7)-1]}`;
+    const tarih = a===b ? f(a) : `${f(a)} – ${f(b)}`;
+    satirlar.push(`<div><b>${tarih}</b> ${g.tip==="cn"?"(Çin) ":""}${g.ad}</div>`);
+  });
+  return satirlar.join("");
+}
+function sayfaCiz(q){
+  return `<section class="page" id="q${q+1}" data-q="${q}">
+    <div class="p-baslik">
+      <img src="assets/logo.png" alt="Kendal Elektrik">
+      <div class="t"><h2>${YIL} Yıllık Program</h2><div class="s">${AYLAR[q*3]} – ${AYLAR[q*3+2]}</div></div>
+      <div class="q-rozet">Q${q+1}</div>
+    </div>
+    <div class="aylar">${aySatir(q*3)}${aySatir(q*3+1)}${aySatir(q*3+2)}</div>
+    <div class="alt-blok">
+      <div>
+        <div class="lejant">
+          <span><i class="tr-i"></i>Türkiye resmi tatil</span>
+          <span><i class="cn-i"></i>Çin tatili</span>
+        </div>
+        <div class="ist" data-ist="${q}"></div>
+      </div>
+      <div class="tatil-list"><b>Bu çeyrekteki tatiller</b>${tatilListesi(q)}</div>
+    </div>
+    <div class="not">Tatil tarihleri resmi duyurulara göre teyit edilmelidir. Renkli günler planlanan işi gösterir.</div>
+  </section>`;
+}
+function istatistik(){
+  document.querySelectorAll("[data-ist]").forEach(el=>{
+    const q = +el.dataset.ist;
+    const say = {c1:0,c2:0,c3:0,c4:0};
+    Object.keys(secim).forEach(k=>{
+      const ay = +k.slice(5,7);
+      if(Math.floor((ay-1)/3)===q && say[secim[k]]!==undefined) say[secim[k]]++;
+    });
+    el.innerHTML = KATEGORILER.map(k=>`<div style="border-color:${RENK[k.id]}"><b>${say[k.id]}</b>gün<br>${k.ad}</div>`).join("");
+  });
+}
+function hepsiniCiz(){
+  sayfalarEl.innerHTML = [0,1,2,3].map(sayfaCiz).join("");
+  istatistik();
+}
+
+/* ---- Boyama (tıkla / sürükle, dokunmatik dahil) ---- */
+let boyuyor = false, boyaMod = null;
+function boya(el){
+  if(!el || !el.classList || !el.classList.contains("g") || el.classList.contains("bos")) return;
+  const k = el.dataset.k; if(!k) return;
+  const hedef = aktif==="sil" ? null : aktif;
+  if(hedef){ secim[k] = hedef; } else { delete secim[k]; }
+  KATEGORILER.forEach(c=>el.classList.remove(c.id));
+  if(hedef) el.classList.add(hedef);
+}
+function gunBul(x,y){ const e = document.elementFromPoint(x,y); return e && e.closest ? e.closest(".g") : null; }
+sayfalarEl.addEventListener("pointerdown", e=>{
+  const g = e.target.closest(".g"); if(!g) return;
+  boyuyor = true; boya(g); e.preventDefault();
+});
+sayfalarEl.addEventListener("pointermove", e=>{ if(boyuyor) boya(gunBul(e.clientX,e.clientY)); });
+window.addEventListener("pointerup", ()=>{ if(boyuyor){ boyuyor=false; kaydet(); istatistik(); } });
+window.addEventListener("pointercancel", ()=>{ if(boyuyor){ boyuyor=false; kaydet(); istatistik(); } });
+
+/* ---- Düğmeler ---- */
+document.getElementById("btnPdf").onclick = () => window.print();
+document.getElementById("btnTemizle").onclick = () => {
+  if(Object.keys(secim).length===0) return;
+  if(confirm("Tüm renkli seçimler silinecek. Emin misiniz?")){ secim = {}; kaydet(); hepsiniCiz(); }
+};
+document.getElementById("btnKaydet").onclick = () => {
+  const blob = new Blob([JSON.stringify({yil:YIL, secim}, null, 1)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `kendal-program-${YIL}.json`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+};
+const dosya = document.getElementById("dosya");
+document.getElementById("btnAc").onclick = () => dosya.click();
+dosya.onchange = () => {
+  const f = dosya.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(d && d.secim){ secim = d.secim; kaydet(); hepsiniCiz(); }
+      else alert("Dosya tanınmadı.");
+    }catch(e){ alert("Dosya okunamadı."); }
+    dosya.value = "";
+  };
+  r.readAsText(f);
+};
+
+/* ---- Ekrana sığdır ---- */
+function sigdir(){
+  const pxMm = 96/25.4, w = 297*pxMm + 16;
+  const z = Math.min(1, window.innerWidth / w);
+  document.documentElement.style.setProperty("--z", z.toFixed(3));
+}
+window.addEventListener("resize", sigdir);
+
+paletCiz(); hepsiniCiz(); sigdir();
+</script>
+</body>
+</html>
