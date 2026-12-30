@@ -7,7 +7,7 @@
 <style>
 :root{
   --kirmizi:#ed1c24; --koyu:#1a1a1a; --gri:#6b7280; --cizgi:#d9dde3;
-  --c1:#3b82f6; --c2:#f59e0b; --c3:#10b981; --c4:#8b5cf6;
+  --c1:#3b82f6; --c2:#f59e0b; --c3:#10b981; --c4:#8b5cf6; --c5:#ec4899;
   --z:1;
 }
 *{box-sizing:border-box}
@@ -56,8 +56,9 @@ body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#eef0f3
 .g.c2{background:var(--c2)!important;color:#fff}
 .g.c3{background:var(--c3)!important;color:#fff}
 .g.c4{background:var(--c4)!important;color:#fff}
-.g.c1.tr,.g.c2.tr,.g.c3.tr,.g.c4.tr{color:#fff}
-.g.c1.tr::after,.g.c2.tr::after,.g.c3.tr::after,.g.c4.tr::after{background:#fff}
+.g.c5{background:var(--c5)!important;color:#fff}
+.g.c1.tr,.g.c2.tr,.g.c3.tr,.g.c4.tr,.g.c5.tr{color:#fff}
+.g.c1.tr::after,.g.c2.tr::after,.g.c3.tr::after,.g.c4.tr::after,.g.c5.tr::after{background:#fff}
 .alt-blok{margin-top:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:6mm;padding-top:3mm}
 .lejant{display:flex;flex-wrap:wrap;gap:2mm 5mm;font-size:3.3mm;align-content:flex-start;margin-bottom:3mm}
 .lejant span{display:flex;align-items:center;gap:1.6mm}
@@ -65,13 +66,21 @@ body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#eef0f3
 .lejant .tr-i{background:#fff;border:.3mm solid #c8141b;position:relative}
 .lejant .tr-i::after{content:"";position:absolute;left:1mm;top:1mm;width:1.4mm;height:1.4mm;border-radius:50%;background:#c8141b}
 .lejant .cn-i{background:linear-gradient(225deg,#d4a017 50%,#fff 50%);border:.3mm solid #d4a017}
-.ist{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
-.ist div{border-left:1.6mm solid;padding:1mm 2.2mm;font-size:3mm;background:#f6f7f9;border-radius:0 1mm 1mm 0;line-height:1.25}
+.ist{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6mm}
+.ist div{border-left:1.6mm solid;padding:1mm 1.6mm;font-size:2.8mm;background:#f6f7f9;border-radius:0 1mm 1mm 0;line-height:1.25}
 .ist b{font-size:5mm;margin-right:1mm}
 .tatil-list{font-size:2.95mm;color:#374151;line-height:1.35}
 .tatil-list b{color:var(--koyu)}
 .not{font-size:2.6mm;color:var(--gri);margin-top:1.5mm}
 
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.ac{display:flex}
+.modal .kutu{background:#fff;border-radius:12px;padding:22px 24px;min-width:320px;box-shadow:0 10px 40px rgba(0,0,0,.3);border-top:5px solid var(--kirmizi)}
+.modal h3{margin:0 0 12px;font-size:18px}
+.modal label{display:flex;align-items:center;gap:10px;padding:8px 6px;font-size:16px;cursor:pointer;border-radius:8px}
+.modal label:hover{background:#f3f4f6}
+.modal input{width:18px;height:18px}
+.modal .alt-d{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 .ipucu{max-width:297mm;font-size:13px;color:var(--gri);padding:0 6px}
 
 /* ---- Yazdırma: A4 yatay, yalnız sayfalar ---- */
@@ -80,8 +89,10 @@ body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#eef0f3
   html,body{background:#fff}
   .bar,.ipucu{display:none!important}
   .sayfalar{padding:0;gap:0;display:block}
-  .page{zoom:1!important;box-shadow:none;page-break-after:always;break-after:page;margin:0}
-  .page:last-child{page-break-after:auto;break-after:auto}
+  .page{zoom:1!important;box-shadow:none;margin:0;page-break-after:auto;break-after:auto}
+  .page.yazma{display:none!important}
+  .page:not(.yazma) ~ .page:not(.yazma){page-break-before:always;break-before:page}
+  .modal{display:none!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -109,6 +120,20 @@ body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#eef0f3
   <div class="bar-alt" id="palet"></div>
 </div>
 
+<div class="modal" id="modal">
+  <div class="kutu">
+    <h3>Hangi çeyrek indirilsin?</h3>
+    <label><input type="checkbox" id="qHepsi" checked> <b>Hepsi (Q1–Q4, 4 sayfa)</b></label>
+    <label><input type="checkbox" class="qSec" value="0" checked> Q1 (Ocak – Mart)</label>
+    <label><input type="checkbox" class="qSec" value="1" checked> Q2 (Nisan – Haziran)</label>
+    <label><input type="checkbox" class="qSec" value="2" checked> Q3 (Temmuz – Eylül)</label>
+    <label><input type="checkbox" class="qSec" value="3" checked> Q4 (Ekim – Aralık)</label>
+    <div class="alt-d">
+      <button class="btn" id="mIptal">Vazgeç</button>
+      <button class="btn ana" id="mTamam">PDF oluştur</button>
+    </div>
+  </div>
+</div>
 <div class="sayfalar" id="sayfalar"></div>
 <div class="sayfalar" style="padding-top:0"><div class="ipucu">PDF için: "PDF indir" düğmesine basın, açılan pencerede <b>Hedef: PDF olarak kaydet</b>, <b>Kağıt: A4</b>, <b>Yönlendirme: Yatay</b> seçin. Seçimleriniz bu tarayıcıda otomatik saklanır.</div></div>
 
@@ -120,9 +145,10 @@ const KATEGORILER = [
   {id:"c1", ad:"Ürün araştırması"},
   {id:"c2", ad:"Sipariş açma"},
   {id:"c3", ad:"Yükleme organizasyonu"},
-  {id:"c4", ad:"Siparişlerin gelmesi"}
+  {id:"c4", ad:"Siparişlerin gelmesi"},
+  {id:"c5", ad:"Talep çalışması"}
 ];
-const RENK = {c1:"#3b82f6", c2:"#f59e0b", c3:"#10b981", c4:"#8b5cf6"};
+const RENK = {c1:"#3b82f6", c2:"#f59e0b", c3:"#10b981", c4:"#8b5cf6", c5:"#ec4899"};
 
 /* ---- Tatiller (resmi duyurulara göre teyit edilmelidir) ---- */
 const TATIL = {};   // "YYYY-AA-GG" -> {tr:ad, cn:ad, yarim:true}
@@ -248,7 +274,7 @@ function sayfaCiz(q){
 function istatistik(){
   document.querySelectorAll("[data-ist]").forEach(el=>{
     const q = +el.dataset.ist;
-    const say = {c1:0,c2:0,c3:0,c4:0};
+    const say = {c1:0,c2:0,c3:0,c4:0,c5:0};
     Object.keys(secim).forEach(k=>{
       const ay = +k.slice(5,7);
       if(Math.floor((ay-1)/3)===q && say[secim[k]]!==undefined) say[secim[k]]++;
@@ -281,7 +307,23 @@ window.addEventListener("pointerup", ()=>{ if(boyuyor){ boyuyor=false; kaydet();
 window.addEventListener("pointercancel", ()=>{ if(boyuyor){ boyuyor=false; kaydet(); istatistik(); } });
 
 /* ---- Düğmeler ---- */
-document.getElementById("btnPdf").onclick = () => window.print();
+const modal = document.getElementById("modal");
+const qHepsi = document.getElementById("qHepsi");
+const qSec = [...document.querySelectorAll(".qSec")];
+document.getElementById("btnPdf").onclick = () => modal.classList.add("ac");
+document.getElementById("mIptal").onclick = () => modal.classList.remove("ac");
+modal.addEventListener("click", e => { if(e.target===modal) modal.classList.remove("ac"); });
+qHepsi.onchange = () => qSec.forEach(c => c.checked = qHepsi.checked);
+qSec.forEach(c => c.onchange = () => { qHepsi.checked = qSec.every(x=>x.checked); });
+function yazmaTemizle(){ document.querySelectorAll(".page.yazma").forEach(p=>p.classList.remove("yazma")); }
+window.addEventListener("afterprint", yazmaTemizle);
+document.getElementById("mTamam").onclick = () => {
+  const secili = qSec.filter(c=>c.checked).map(c=>+c.value);
+  if(secili.length===0){ alert("En az bir çeyrek seçin."); return; }
+  document.querySelectorAll(".page").forEach(p=>{ if(!secili.includes(+p.dataset.q)) p.classList.add("yazma"); });
+  modal.classList.remove("ac");
+  setTimeout(()=>window.print(), 50);
+};
 document.getElementById("btnTemizle").onclick = () => {
   if(Object.keys(secim).length===0) return;
   if(confirm("Tüm renkli seçimler silinecek. Emin misiniz?")){ secim = {}; kaydet(); hepsiniCiz(); }
